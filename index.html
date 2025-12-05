@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things: Hawkins - Ficha de Personagem Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-main: #1a1a1a;
+            --color-primary: #7c00ff;
+            --color-secondary: #00d4ff;
+            --color-accent: #ff006e;
+            --text-main: #e0e0e0;
+            --text-secondary: #b0b0b0;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--bg-main);
+            border: 3px solid var(--color-primary);
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(124, 0, 255, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--color-secondary);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: var(--color-secondary);
+            text-shadow: 0 0 10px var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--color-primary);
+            font-style: italic;
+        }
+
+        .grid-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background-color: rgba(124, 0, 255, 0.1);
+            border: 2px solid var(--color-primary);
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .section h2 {
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: var(--color-secondary);
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            background-color: #0a0a0a;
+            border: 2px solid var(--color-primary);
+            color: var(--text-main);
+            font-family: 'Courier New', monospace;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .attribute-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .attribute-box {
+            background-color: #0a0a0a;
+            border: 2px solid var(--color-secondary);
+            padding: 12px;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        .attribute-name {
+            color: var(--color-accent);
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .attribute-value {
+            font-size: 24px;
+            color: var(--color-secondary);
+            font-weight: bold;
+        }
+
+        .attribute-modifier {
+            color: var(--text-secondary);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .skill-item {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--color-primary);
+            margin-bottom: 8px;
+            border-radius: 3px;
+        }
+
+        .skill-name {
+            color: var(--color-secondary);
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .skill-input {
+            width: 50px;
+            text-align: center;
+        }
+
+        .skill-total {
+            color: var(--color-accent);
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .dice-roller {
+            background-color: rgba(255, 0, 110, 0.1);
+            border: 2px solid var(--color-accent);
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .dice-roller h3 {
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .dice-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: var(--color-primary);
+            color: var(--text-main);
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        button:hover {
+            background-color: var(--color-secondary);
+            color: var(--bg-main);
+            transform: scale(1.05);
+        }
+
+        .dice-result {
+            background-color: #0a0a0a;
+            border: 2px solid var(--color-secondary);
+            padding: 15px;
+            border-radius: 3px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .dice-result .number {
+            font-size: 48px;
+            color: var(--color-secondary);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .dice-result .details {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .test-result {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(0, 212, 255, 0.15);
+            border: 2px solid var(--color-secondary);
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        .test-result.success {
+            border-color: #00ff00;
+            background-color: rgba(0, 255, 0, 0.1);
+        }
+
+        .test-result.failure {
+            border-color: #ff0000;
+            background-color: rgba(255, 0, 0, 0.1);
+        }
+
+        .test-result.critical {
+            border-color: #ffff00;
+            background-color: rgba(255, 255, 0, 0.1);
+        }
+
+        .test-status {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .pv-section {
+            background-color: rgba(255, 0, 110, 0.1);
+            border: 2px solid var(--color-accent);
+            padding: 15px;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        .pv-display {
+            font-size: 28px;
+            color: var(--color-accent);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .pv-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .sanity-section {
+            background-color: rgba(0, 212, 255, 0.1);
+            border: 2px solid var(--color-secondary);
+            padding: 15px;
+            border-radius: 3px;
+        }
+
+        .sanity-bar {
+            width: 100%;
+            height: 30px;
+            background-color: #0a0a0a;
+            border: 2px solid var(--color-secondary);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .sanity-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-main);
+            font-weight: bold;
+        }
+
+        .skill-select {
+            background-color: #0a0a0a;
+            border: 2px solid var(--color-secondary);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 15px;
+        }
+
+        .skill-modifier-display {
+            background-color: rgba(124, 0, 255, 0.2);
+            border: 1px solid var(--color-primary);
+            padding: 10px;
+            border-radius: 3px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .skill-modifier-display .label {
+            color: var(--color-secondary);
+            font-size: 12px;
+        }
+
+        .skill-modifier-display .value {
+            font-size: 20px;
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        .history {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--color-primary);
+            padding: 10px;
+            border-radius: 3px;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .history-item {
+            padding: 5px;
+            border-bottom: 1px solid var(--color-primary);
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .grid-main {
+                grid-template-columns: 1fr;
+            }
+
+            .dice-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+        }
+
+        .modal-content {
+            background-color: var(--bg-main);
+            border: 3px solid var(--color-primary);
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 0 30px rgba(124, 0, 255, 0.8);
+            min-width: 500px;
+        }
+
+        .modal h3 {
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .tab-button {
+            padding: 10px 20px;
+            background-color: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-secondary);
+            cursor: pointer;
+            border-radius: 3px 3px 0 0;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active {
+            background-color: var(--color-primary);
+            color: var(--text-main);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ FICHA DE PERSONAGEM ⚡</h1>
+            <p>Stranger Things: Hawkins RPG - Editor Online</p>
+        </div>
+
+        <!-- ABAS -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('ficha')">📋 FICHA</button>
+            <button class="tab-button" onclick="switchTab('testes')">🎲 TESTES</button>
+            <button class="tab-button" onclick="switchTab('saude')">❤️ SAÚDE</button>
+        </div>
+
+        <!-- TAB 1: FICHA -->
+        <div id="ficha" class="tab-content active">
+            <div class="grid-main">
+                <!-- DADOS BÁSICOS -->
+                <div class="section">
+                    <h2>📝 DADOS BÁSICOS</h2>
+                    <div class="form-group">
+                        <label>Nome do Personagem</label>
+                        <input type="text" id="nome" placeholder="Digite o nome" onchange="salvarDados()">
+                    </div>
+                    <div class="form-group">
+                        <label>Idade</label>
+                        <input type="number" id="idade" min="10" max="16" onchange="salvarDados()">
+                    </div>
+                    <div class="form-group">
+                        <label>Conceito</label>
+                        <input type="text" id="conceito" placeholder="Ex: O Nerd Curioso" onchange="salvarDados()">
+                    </div>
+                    <div class="form-group">
+                        <label>Origem</label>
+                        <select id="origem" onchange="salvarDados()">
+                            <option value="">Escolha uma origem...</option>
+                            <option value="nascido">Nascido na Cidade</option>
+                            <option value="novo">Novo na Cidade</option>
+                            <option value="rejeitado">Rejeitado</option>
+                            <option value="especial">Especial (Com Poderes)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ATRIBUTOS -->
+                <div class="section">
+                    <h2>💪 ATRIBUTOS</h2>
+                    <div class="attribute-grid">
+                        <div class="attribute-box">
+                            <div class="attribute-name">FORÇA</div>
+                            <input type="number" id="for" min="-3" max="3" value="0" class="attribute-value" style="width: 60px; text-align: center; font-size: 20px; background: transparent; border: none; color: var(--color-secondary);" onchange="atualizarCalculos()">
+                            <div class="attribute-modifier" id="for-mod">+0</div>
+                        </div>
+                        <div class="attribute-box">
+                            <div class="attribute-name">DESTREZA</div>
+                            <input type="number" id="des" min="-3" max="3" value="0" class="attribute-value" style="width: 60px; text-align: center; font-size: 20px; background: transparent; border: none; color: var(--color-secondary);" onchange="atualizarCalculos()">
+                            <div class="attribute-modifier" id="des-mod">+0</div>
+                        </div>
+                        <div class="attribute-box">
+                            <div class="attribute-name">INTELECTO</div>
+                            <input type="number" id="int" min="-3" max="3" value="0" class="attribute-value" style="width: 60px; text-align: center; font-size: 20px; background: transparent; border: none; color: var(--color-secondary);" onchange="atualizarCalculos()">
+                            <div class="attribute-modifier" id="int-mod">+0</div>
+                        </div>
+                        <div class="attribute-box">
+                            <div class="attribute-name">VONTADE</div>
+                            <input type="number" id="von" min="-3" max="3" value="0" class="attribute-value" style="width: 60px; text-align: center; font-size: 20px; background: transparent; border: none; color: var(--color-secondary);" onchange="atualizarCalculos()">
+                            <div class="attribute-modifier" id="von-mod">+0</div>
+                        </div>
+                        <div class="attribute-box">
+                            <div class="attribute-name">CARISMA</div>
+                            <input type="number" id="car" min="-3" max="3" value="0" class="attribute-value" style="width: 60px; text-align: center; font-size: 20px; background: transparent; border: none; color: var(--color-secondary);" onchange="atualizarCalculos()">
+                            <div class="attribute-modifier" id="car-mod">+0</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px; color: var(--text-secondary); font-size: 11px; text-align: center;">Total de pontos: 6 (máx +3 por atributo)</p>
+                </div>
+            </div>
+
+            <!-- PERÍCIAS -->
+            <div class="section full-width">
+                <h2>🎯 PERÍCIAS (Total: 12 pontos)</h2>
+                <div class="grid-main">
+                    <!-- FORÇA -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); font-size: 14px; margin-bottom: 10px;">⚡ Perícias de FORÇA</h3>
+                        <div class="skill-item">
+                            <span class="skill-name">Atletismo</span>
+                            <input type="number" id="atletismo" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="atletismo-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Luta</span>
+                            <input type="number" id="luta" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="luta-total">+0</span>
+                        </div>
+                    </div>
+
+                    <!-- DESTREZA -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); font-size: 14px; margin-bottom: 10px;">⚡ Perícias de DESTREZA</h3>
+                        <div class="skill-item">
+                            <span class="skill-name">Acrobacia</span>
+                            <input type="number" id="acrobacia" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="acrobacia-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Furtividade</span>
+                            <input type="number" id="furtividade" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="furtividade-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Manuseio</span>
+                            <input type="number" id="manuseio" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="manuseio-total">+0</span>
+                        </div>
+                    </div>
+
+                    <!-- INTELECTO -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); font-size: 14px; margin-bottom: 10px;">⚡ Perícias de INTELECTO</h3>
+                        <div class="skill-item">
+                            <span class="skill-name">Arcana</span>
+                            <input type="number" id="arcana" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="arcana-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Investigação</span>
+                            <input type="number" id="investigacao" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="investigacao-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Medicina</span>
+                            <input type="number" id="medicina" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="medicina-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Tecnologia</span>
+                            <input type="number" id="tecnologia" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="tecnologia-total">+0</span>
+                        </div>
+                    </div>
+
+                    <!-- VONTADE -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); font-size: 14px; margin-bottom: 10px;">⚡ Perícias de VONTADE</h3>
+                        <div class="skill-item">
+                            <span class="skill-name">Ocultismo</span>
+                            <input type="number" id="ocultismo" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="ocultismo-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Sanidade</span>
+                            <input type="number" id="sanidade-skill" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="sanidade-skill-total">+0</span>
+                        </div>
+                    </div>
+
+                    <!-- CARISMA -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); font-size: 14px; margin-bottom: 10px;">⚡ Perícias de CARISMA</h3>
+                        <div class="skill-item">
+                            <span class="skill-name">Persuasão</span>
+                            <input type="number" id="persuasao" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="persuasao-total">+0</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Enganação</span>
+                            <input type="number" id="enganacao" min="0" max="3" value="0" class="skill-input" onchange="atualizarCalculos()">
+                            <span class="skill-total" id="enganacao-total">+0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TESTES E DADOS -->
+        <div id="testes" class="tab-content">
+            <div class="grid-main">
+                <!-- ROLADOR DE DADOS -->
+                <div class="section full-width">
+                    <div class="dice-roller">
+                        <h3>🎲 ROLADOR DE DADOS D20</h3>
+                        <div class="dice-buttons">
+                            <button onclick="rolarDado()">🎲 d20</button>
+                            <button onclick="rolarDado(1, 4)">d4</button>
+                            <button onclick="rolarDado(1, 6)">d6</button>
+                            <button onclick="rolarDado(1, 8)">d8</button>
+                            <button onclick="rolarDado(1, 10)">d10</button>
+                            <button onclick="rolarDado(1, 12)">d12</button>
+                        </div>
+                        <div id="dice-result" class="dice-result" style="display: none;">
+                            <div class="number" id="dice-number">0</div>
+                            <div class="details" id="dice-details"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TESTE COM PERÍCIA -->
+                <div class="section full-width">
+                    <h2>🎯 TESTE COM PERÍCIA</h2>
+                    <div class="grid-main">
+                        <div>
+                            <label>Escolha a Perícia</label>
+                            <select id="skill-select" class="skill-select" onchange="atualizarModificadorPericias()">
+                                <option value="">Selecione uma perícia...</option>
+                                <option value="atletismo">Atletismo</option>
+                                <option value="luta">Luta</option>
+                                <option value="acrobacia">Acrobacia</option>
+                                <option value="furtividade">Furtividade</option>
+                                <option value="manuseio">Manuseio</option>
+                                <option value="arcana">Arcana</option>
+                                <option value="investigacao">Investigação</option>
+                                <option value="medicina">Medicina</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="ocultismo">Ocultismo</option>
+                                <option value="sanidade-skill">Sanidade</option>
+                                <option value="persuasao">Persuasão</option>
+                                <option value="enganacao">Enganação</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>CD (Classe de Dificuldade)</label>
+                            <input type="number" id="cd-input" min="10" max="20" value="14" placeholder="Digite a CD">
+                        </div>
+                    </div>
+
+                    <div class="skill-modifier-display">
+                        <div class="label">Modificador da Perícia Selecionada</div>
+                        <div class="value" id="skill-mod-display">+0</div>
+                    </div>
+
+                    <button onclick="fazerTeste()" style="width: 100%; padding: 15px; font-size: 16px;">
+                        FAZER TESTE
+                    </button>
+
+                    <div id="test-result" class="test-result" style="display: none;">
+                        <div class="test-status" id="test-status"></div>
+                        <div id="test-details"></div>
+                    </div>
+
+                    <div class="history">
+                        <strong style="color: var(--color-secondary);">📜 HISTÓRICO</strong>
+                        <div id="history-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SAÚDE -->
+        <div id="saude" class="tab-content">
+            <div class="grid-main">
+                <!-- PONTOS DE VIDA -->
+                <div class="section">
+                    <h2>❤️ PONTOS DE VIDA</h2>
+                    <div class="pv-section">
+                        <label>PV Máximo</label>
+                        <select id="pv-type" onchange="atualizarPVMaximo()" style="margin-bottom: 15px;">
+                            <option value="normal">Normal - 30 PV</option>
+                            <option value="paranormal">Com Poder Paranormal - 25 PV</option>
+                            <option value="atleta">Atleta - 35 PV</option>
+                        </select>
+                        <div class="pv-display" id="pv-display">30</div>
+                        <label>PV Atual</label>
+                        <input type="number" id="pv-atual" value="30" min="0" onchange="atualizarPVAtual()" style="margin-bottom: 15px;">
+                        <div class="pv-buttons">
+                            <button onclick="curarPV(5)">+5 PV</button>
+                            <button onclick="sofrerDano(5)">-5 PV</button>
+                            <button onclick="curarPV(999)">Restaurar</button>
+                            <button onclick="sofrerDano(999)">Morte</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SANIDADE -->
+                <div class="section">
+                    <h2>😱 SANIDADE</h2>
+                    <div class="sanity-section">
+                        <label>Sanidade Máxima = 20 + (VON × 2)</label>
+                        <div style="background-color: #0a0a0a; padding: 10px; border-radius: 3px; margin-bottom: 10px; text-align: center;">
+                            <span id="sanidade-max" style="color: var(--color-accent); font-weight: bold; font-size: 20px;">20</span>
+                        </div>
+
+                        <label>Sanidade Atual</label>
+                        <input type="number" id="sanidade-atual" value="20" min="0" onchange="atualizarSanidade()" style="margin-bottom: 15px;">
+
+                        <div class="sanity-bar">
+                            <div class="sanity-fill" id="sanity-fill" style="width: 100%;">
+                                <span id="sanity-percentage">100%</span>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                            <button onclick="sofrerDanoSanidade(1)">Menor Horror -1d4</button>
+                            <button onclick="sofrerDanoSanidade(6)">Médio Horror -1d6</button>
+                            <button onclick="sofrerDanoSanidade(8)">Maior Horror -1d8</button>
+                            <button onclick="recuperarSanidade(4)">+1d4 Sanidade</button>
+                        </div>
+
+                        <div style="background-color: rgba(0, 212, 255, 0.15); border: 1px solid var(--color-secondary); padding: 10px; margin-top: 15px; border-radius: 3px; font-size: 11px;">
+                            <strong>Estado Mental:</strong>
+                            <div id="mental-state" style="margin-top: 5px; color: var(--color-secondary);">Estável</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPERIÊNCIA E NÍVEL -->
+                <div class="section">
+                    <h2>📈 SISTEMA DE NÍVEIS</h2>
+                    <div class="form-group">
+                        <label>Pontos de Experiência (PX)</label>
+                        <input type="number" id="px-total" value="0" min="0" onchange="atualizarNivel()">
+                    </div>
+                    
+                    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 3px; margin-bottom: 15px;">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <strong style="color: var(--color-secondary);">Nível</strong>
+                            <div style="font-size: 42px; color: var(--color-accent); font-weight: bold; margin: 10px 0;" id="nivel-display">1</div>
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; display: flex; justify-content: space-between;">
+                                <span>Progresso para próximo nível</span>
+                                <span id="px-progresso">0/250</span>
+                            </div>
+                            <div style="width: 100%; height: 25px; background-color: #1a1a1a; border: 2px solid var(--color-primary); border-radius: 3px; overflow: hidden;">
+                                <div id="nivel-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-accent) 100%); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: var(--bg-main);">0%</div>
+                            </div>
+                        </div>
+
+                        <div style="background-color: rgba(124, 0, 255, 0.2); padding: 10px; border-radius: 3px; margin-bottom: 15px; font-size: 11px;">
+                            <strong style="color: var(--color-secondary);">Bônus de Nível:</strong>
+                            <div style="margin-top: 5px; color: var(--text-secondary);">
+                                • Atributos: <strong id="bonus-atributos">+0</strong><br>
+                                • Perícias: <strong id="bonus-pericias">+0</strong><br>
+                                • PV Máximo: <strong id="bonus-pv">+0</strong><br>
+                                • Sanidade: <strong id="bonus-sanidade">+0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <button onclick="ganharPX(50)">+50 PX</button>
+                        <button onclick="ganharPX(100)">+100 PX</button>
+                        <button onclick="ganharPX(250)">+250 PX</button>
+                        <button onclick="ganharPX(500)">+500 PX</button>
+                    </div>
+
+                    <div style="font-size: 11px; color: var(--text-secondary); text-align: center;">
+                        <strong>Progressão:</strong> N1:250 | N2:500 | N3:750 | N4:1000 | N5:1250+
+                    </div>
+                </div>
+
+                <!-- CAMPANHAS -->
+                <div class="section">
+                    <h2>🎭 CAMPANHAS</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <button onclick="abrirModalNovaCampanha()" style="background-color: var(--color-accent);">➕ NOVA CAMPANHA</button>
+                        <button onclick="abrirModalEntrarCampanha()" style="background-color: var(--color-secondary); color: var(--bg-main);">🔗 ENTRAR</button>
+                    </div>
+
+                    <div style="background-color: rgba(0, 0, 0, 0.5); border: 1px solid var(--color-primary); padding: 10px; border-radius: 3px;">
+                        <strong style="color: var(--color-secondary);">Campanha Atual</strong>
+                        <div id="campanha-atual" style="margin-top: 10px; color: var(--text-secondary); font-size: 13px;">
+                            Nenhuma campanha ativa
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: ESCUDO DO MESTRE -->
+        <div id="modal-mestre" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--color-accent); padding-bottom: 10px;">
+                    <h2 style="color: var(--color-accent); margin: 0;">🛡️ ESCUDO DO MESTRE</h2>
+                    <button onclick="fecharModalMestre()" style="background-color: var(--color-accent); padding: 5px 10px; font-size: 16px;">✕</button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <!-- CONTROLES GERAIS -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">⚙️ Configurações</h3>
+                        <div class="form-group">
+                            <label>Nome da Campanha</label>
+                            <input type="text" id="mestre-campanha-nome" placeholder="Ex: O Mistério de Hawkins">
+                        </div>
+                        <div class="form-group">
+                            <label>Código de Acesso (compartilhe com jogadores)</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="mestre-codigo" readonly style="flex: 1;">
+                                <button onclick="copiarCodigoMestre()" style="padding: 8px 15px;">📋 COPIAR</button>
+                            </div>
+                        </div>
+                        <button onclick="gerarNovoCodigoMestre()" style="width: 100%; margin-top: 10px;">🔄 GERAR NOVO CÓDIGO</button>
+                    </div>
+
+                    <!-- JOGADORES CONECTADOS -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">👥 Jogadores Conectados</h3>
+                        <div id="mestre-jogadores-list" style="background-color: rgba(0, 0, 0, 0.5); border: 1px solid var(--color-primary); padding: 10px; border-radius: 3px; min-height: 150px; max-height: 400px; overflow-y: auto;">
+                            <div style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 20px;">
+                                Aguardando jogadores...
+                            </div>
+                        </div>
+                        <button onclick="atualizarListaJogadores()" style="width: 100%; margin-top: 10px; padding: 10px;">🔄 ATUALIZAR LISTA</button>
+                    </div>
+
+                    <!-- CONTROLES DE SESSÃO -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">🎲 Controles de Sessão</h3>
+                        <div class="form-group">
+                            <label>CD Global</label>
+                            <input type="number" id="mestre-cd-global" value="14" min="10" max="20">
+                        </div>
+                        <button onclick="anunciarMestre('O Mestre iniciou uma sessão!')" style="width: 100%; margin-bottom: 10px;">▶️ INICIAR SESSÃO</button>
+                        <button onclick="anunciarMestre('O Mestre pausou a sessão.')" style="width: 100%; margin-bottom: 10px;">⏸️ PAUSAR</button>
+                        <button onclick="anunciarMestre('A sessão foi encerrada. Bom jogo!')" style="width: 100%;">⏹️ ENCERRAR</button>
+                    </div>
+
+                    <!-- DADOS GLOBAIS -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">🎲 Dados Globais</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button onclick="rolarDadoMestre(20)">d20</button>
+                            <button onclick="rolarDadoMestre(12)">d12</button>
+                            <button onclick="rolarDadoMestre(10)">d10</button>
+                            <button onclick="rolarDadoMestre(8)">d8</button>
+                            <button onclick="rolarDadoMestre(6)">d6</button>
+                            <button onclick="rolarDadoMestre(4)">d4</button>
+                        </div>
+                        <div id="mestre-dice-result" style="background-color: #0a0a0a; border: 2px solid var(--color-secondary); padding: 15px; border-radius: 3px; margin-top: 15px; text-align: center; display: none;">
+                            <div style="font-size: 32px; color: var(--color-secondary); font-weight: bold; margin-bottom: 10px;" id="mestre-dice-valor">0</div>
+                            <div style="color: var(--text-secondary); font-size: 12px;" id="mestre-dice-detalhes"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: NOVA CAMPANHA -->
+        <div id="modal-nova-campanha" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 400px;">
+                <h2 style="color: var(--color-accent); margin-bottom: 20px; border-bottom: 2px solid var(--color-accent); padding-bottom: 10px;">➕ CRIAR NOVA CAMPANHA</h2>
+                
+                <div class="form-group">
+                    <label>Nome da Campanha</label>
+                    <input type="text" id="nova-campanha-nome" placeholder="Ex: A Queda de Hawkins">
+                </div>
+                <div class="form-group">
+                    <label>Mestre</label>
+                    <input type="text" id="nova-campanha-mestre" placeholder="Seu nome como Mestre">
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="nova-campanha-desc" placeholder="Breve descrição da campanha..." style="height: 80px;"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button onclick="criarCampanha()" style="background-color: var(--color-secondary); color: var(--bg-main);">✅ CRIAR</button>
+                    <button onclick="fecharModalNovaCampanha()" style="background-color: #666;">❌ CANCELAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: ENTRAR CAMPANHA -->
+        <div id="modal-entrar-campanha" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 400px;">
+                <h2 style="color: var(--color-accent); margin-bottom: 20px; border-bottom: 2px solid var(--color-accent); padding-bottom: 10px;">🔗 ENTRAR EM CAMPANHA</h2>
+                
+                <div class="form-group">
+                    <label>Código da Campanha</label>
+                    <input type="text" id="entrada-codigo" placeholder="Digite o código de acesso">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button onclick="entrarCampanha()" style="background-color: var(--color-secondary); color: var(--bg-main);">✅ ENTRAR</button>
+                    <button onclick="fecharModalEntrarCampanha()" style="background-color: #666;">❌ CANCELAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- OVERLAY DOS MODAIS -->
+        <div id="modal-overlay" class="modal-overlay" style="display: none;" onclick="fecharTodosModais()"></div>
+
+                <!-- EXPERIÊNCIA E NÍVEL -->
+                <div class="section">
+                    <h2>📈 SISTEMA DE NÍVEIS</h2>
+                    <div class="form-group">
+                        <label>Pontos de Experiência (PX)</label>
+                        <input type="number" id="px-total" value="0" min="0" onchange="atualizarNivel()">
+                    </div>
+                    
+                    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 3px; margin-bottom: 15px;">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <strong style="color: var(--color-secondary);">Nível</strong>
+                            <div style="font-size: 42px; color: var(--color-accent); font-weight: bold; margin: 10px 0;" id="nivel-display">1</div>
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; display: flex; justify-content: space-between;">
+                                <span>Progresso para próximo nível</span>
+                                <span id="px-progresso">0/250</span>
+                            </div>
+                            <div style="width: 100%; height: 25px; background-color: #1a1a1a; border: 2px solid var(--color-primary); border-radius: 3px; overflow: hidden;">
+                                <div id="nivel-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-accent) 100%); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: var(--bg-main);">0%</div>
+                            </div>
+                        </div>
+
+                        <div style="background-color: rgba(124, 0, 255, 0.2); padding: 10px; border-radius: 3px; margin-bottom: 15px; font-size: 11px;">
+                            <strong style="color: var(--color-secondary);">Bônus de Nível:</strong>
+                            <div style="margin-top: 5px; color: var(--text-secondary);">
+                                • Atributos: <strong id="bonus-atributos">+0</strong><br>
+                                • Perícias: <strong id="bonus-pericias">+0</strong><br>
+                                • PV Máximo: <strong id="bonus-pv">+0</strong><br>
+                                • Sanidade: <strong id="bonus-sanidade">+0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <button onclick="ganharPX(50)">+50 PX</button>
+                        <button onclick="ganharPX(100)">+100 PX</button>
+                        <button onclick="ganharPX(250)">+250 PX</button>
+                        <button onclick="ganharPX(500)">+500 PX</button>
+                    </div>
+
+                    <div style="font-size: 11px; color: var(--text-secondary); text-align: center;">
+                        <strong>Progressão:</strong> N1:250 | N2:500 | N3:750 | N4:1000 | N5:1250+
+                    </div>
+                </div>
+
+                <!-- CAMPANHAS -->
+                <div class="section">
+                    <h2>🎭 CAMPANHAS</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <button onclick="abrirModalNovaCampanha()" style="background-color: var(--color-accent);">➕ NOVA</button>
+                        <button onclick="abrirModalEntrarCampanha()" style="background-color: var(--color-secondary); color: var(--bg-main);">🔗 ENTRAR</button>
+                        <button onclick="abrirMestre()" style="background-color: #ff6b00; grid-column: 1 / -1;">🛡️ ESCUDO MESTRE</button>
+                    </div>
+
+                    <div style="background-color: rgba(0, 0, 0, 0.5); border: 1px solid var(--color-primary); padding: 10px; border-radius: 3px;">
+                        <strong style="color: var(--color-secondary);">Campanha Atual</strong>
+                        <div id="campanha-atual" style="margin-top: 10px; color: var(--text-secondary); font-size: 13px;">
+                            Nenhuma campanha ativa
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: ESCUDO DO MESTRE -->
+        <div id="modal-mestre" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--color-accent); padding-bottom: 10px;">
+                    <h2 style="color: var(--color-accent); margin: 0;">🛡️ ESCUDO DO MESTRE</h2>
+                    <button onclick="fecharModalMestre()" style="background-color: var(--color-accent); padding: 5px 10px; font-size: 16px;">✕</button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <!-- CONTROLES GERAIS -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">⚙️ Configurações</h3>
+                        <div class="form-group">
+                            <label>Nome da Campanha</label>
+                            <input type="text" id="mestre-campanha-nome" placeholder="Ex: O Mistério de Hawkins">
+                        </div>
+                        <div class="form-group">
+                            <label>Código de Acesso (compartilhe com jogadores)</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="mestre-codigo" readonly style="flex: 1;">
+                                <button onclick="copiarCodigoMestre()" style="padding: 8px 15px;">📋 COPIAR</button>
+                            </div>
+                        </div>
+                        <button onclick="gerarNovoCodigoMestre()" style="width: 100%; margin-top: 10px;">🔄 GERAR NOVO CÓDIGO</button>
+                    </div>
+
+                    <!-- JOGADORES CONECTADOS -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">👥 Jogadores Conectados</h3>
+                        <div id="mestre-jogadores-list" style="background-color: rgba(0, 0, 0, 0.5); border: 1px solid var(--color-primary); padding: 10px; border-radius: 3px; min-height: 100px; max-height: 250px; overflow-y: auto;">
+                            <div style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 20px;">
+                                Aguardando jogadores...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLES DE SESSÃO -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">🎲 Controles de Sessão</h3>
+                        <div class="form-group">
+                            <label>CD Global</label>
+                            <input type="number" id="mestre-cd-global" value="14" min="10" max="20">
+                        </div>
+                        <button onclick="anunciarMestre('O Mestre iniciou uma sessão!')" style="width: 100%; margin-bottom: 10px;">▶️ INICIAR SESSÃO</button>
+                        <button onclick="anunciarMestre('O Mestre pausou a sessão.')" style="width: 100%; margin-bottom: 10px;">⏸️ PAUSAR</button>
+                        <button onclick="anunciarMestre('A sessão foi encerrada. Bom jogo!')" style="width: 100%;">⏹️ ENCERRAR</button>
+                    </div>
+
+                    <!-- DADOS GLOBAIS -->
+                    <div>
+                        <h3 style="color: var(--color-secondary); margin-bottom: 15px;">🎲 Dados Globais</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button onclick="rolarDadoMestre(20)">d20</button>
+                            <button onclick="rolarDadoMestre(12)">d12</button>
+                            <button onclick="rolarDadoMestre(10)">d10</button>
+                            <button onclick="rolarDadoMestre(8)">d8</button>
+                            <button onclick="rolarDadoMestre(6)">d6</button>
+                            <button onclick="rolarDadoMestre(4)">d4</button>
+                        </div>
+                        <div id="mestre-dice-result" style="background-color: #0a0a0a; border: 2px solid var(--color-secondary); padding: 15px; border-radius: 3px; margin-top: 15px; text-align: center; display: none;">
+                            <div style="font-size: 32px; color: var(--color-secondary); font-weight: bold; margin-bottom: 10px;" id="mestre-dice-valor">0</div>
+                            <div style="color: var(--text-secondary); font-size: 12px;" id="mestre-dice-detalhes"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: NOVA CAMPANHA -->
+        <div id="modal-nova-campanha" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 400px;">
+                <h2 style="color: var(--color-accent); margin-bottom: 20px; border-bottom: 2px solid var(--color-accent); padding-bottom: 10px;">➕ CRIAR NOVA CAMPANHA</h2>
+                
+                <div class="form-group">
+                    <label>Nome da Campanha</label>
+                    <input type="text" id="nova-campanha-nome" placeholder="Ex: A Queda de Hawkins">
+                </div>
+                <div class="form-group">
+                    <label>Mestre</label>
+                    <input type="text" id="nova-campanha-mestre" placeholder="Seu nome como Mestre">
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="nova-campanha-desc" placeholder="Breve descrição da campanha..." style="height: 80px;"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button onclick="criarCampanha()" style="background-color: var(--color-secondary); color: var(--bg-main);">✅ CRIAR</button>
+                    <button onclick="fecharModalNovaCampanha()" style="background-color: #666;">❌ CANCELAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: ENTRAR CAMPANHA -->
+        <div id="modal-entrar-campanha" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 400px;">
+                <h2 style="color: var(--color-accent); margin-bottom: 20px; border-bottom: 2px solid var(--color-accent); padding-bottom: 10px;">🔗 ENTRAR EM CAMPANHA</h2>
+                
+                <div class="form-group">
+                    <label>Código da Campanha</label>
+                    <input type="text" id="entrada-codigo" placeholder="Digite o código de acesso">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button onclick="entrarCampanha()" style="background-color: var(--color-secondary); color: var(--bg-main);">✅ ENTRAR</button>
+                    <button onclick="fecharModalEntrarCampanha()" style="background-color: #666;">❌ CANCELAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- OVERLAY DOS MODAIS -->
+        <div id="modal-overlay" class="modal-overlay" style="display: none;" onclick="fecharTodosModais()"></div>
+
+    <script>
+        // INICIALIZAÇÃO
+        function inicializar() {
+            carregarDados();
+            atualizarCalculos();
+        }
+
+        // ABAS
+        function switchTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            contents.forEach(c => c.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // SALVAR E CARREGAR
+        function salvarDados() {
+            const dados = {
+                nome: document.getElementById('nome').value,
+                idade: document.getElementById('idade').value,
+                conceito: document.getElementById('conceito').value,
+                origem: document.getElementById('origem').value,
+                for: document.getElementById('for').value,
+                des: document.getElementById('des').value,
+                int: document.getElementById('int').value,
+                von: document.getElementById('von').value,
+                car: document.getElementById('car').value,
+                atletismo: document.getElementById('atletismo').value,
+                luta: document.getElementById('luta').value,
+                acrobacia: document.getElementById('acrobacia').value,
+                furtividade: document.getElementById('furtividade').value,
+                manuseio: document.getElementById('manuseio').value,
+                arcana: document.getElementById('arcana').value,
+                investigacao: document.getElementById('investigacao').value,
+                medicina: document.getElementById('medicina').value,
+                tecnologia: document.getElementById('tecnologia').value,
+                ocultismo: document.getElementById('ocultismo').value,
+                "sanidade-skill": document.getElementById('sanidade-skill').value,
+                persuasao: document.getElementById('persuasao').value,
+                enganacao: document.getElementById('enganacao').value,
+                "pv-atual": document.getElementById('pv-atual').value,
+                "pv-type": document.getElementById('pv-type').value,
+                "sanidade-atual": document.getElementById('sanidade-atual').value,
+                "px-total": document.getElementById('px-total').value
+            };
+            localStorage.setItem('personagem', JSON.stringify(dados));
+        }
+
+        function carregarDados() {
+            const dados = JSON.parse(localStorage.getItem('personagem') || '{}');
+            document.getElementById('nome').value = dados.nome || '';
+            document.getElementById('idade').value = dados.idade || '';
+            document.getElementById('conceito').value = dados.conceito || '';
+            document.getElementById('origem').value = dados.origem || '';
+            document.getElementById('for').value = dados.for || 0;
+            document.getElementById('des').value = dados.des || 0;
+            document.getElementById('int').value = dados.int || 0;
+            document.getElementById('von').value = dados.von || 0;
+            document.getElementById('car').value = dados.car || 0;
+            document.getElementById('atletismo').value = dados.atletismo || 0;
+            document.getElementById('luta').value = dados.luta || 0;
+            document.getElementById('acrobacia').value = dados.acrobacia || 0;
+            document.getElementById('furtividade').value = dados.furtividade || 0;
+            document.getElementById('manuseio').value = dados.manuseio || 0;
+            document.getElementById('arcana').value = dados.arcana || 0;
+            document.getElementById('investigacao').value = dados.investigacao || 0;
+            document.getElementById('medicina').value = dados.medicina || 0;
+            document.getElementById('tecnologia').value = dados.tecnologia || 0;
+            document.getElementById('ocultismo').value = dados.ocultismo || 0;
+            document.getElementById('sanidade-skill').value = dados["sanidade-skill"] || 0;
+            document.getElementById('persuasao').value = dados.persuasao || 0;
+            document.getElementById('enganacao').value = dados.enganacao || 0;
+            document.getElementById('pv-atual').value = dados["pv-atual"] || 30;
+            document.getElementById('pv-type').value = dados["pv-type"] || 'normal';
+            document.getElementById('sanidade-atual').value = dados["sanidade-atual"] || 20;
+            document.getElementById('px-total').value = dados["px-total"] || 0;
+        }
+
+        // CÁLCULOS
+        function atualizarCalculos() {
+            const atributos = {
+                for: parseInt(document.getElementById('for').value),
+                des: parseInt(document.getElementById('des').value),
+                int: parseInt(document.getElementById('int').value),
+                von: parseInt(document.getElementById('von').value),
+                car: parseInt(document.getElementById('car').value)
+            };
+
+            // Atualizar modificadores
+            for (let attr in atributos) {
+                document.getElementById(`${attr}-mod`).textContent = formatarModificador(atributos[attr]);
+            }
+
+            // Perícias
+            const pericias = [
+                { id: 'atletismo', attr: 'for' },
+                { id: 'luta', attr: 'for' },
+                { id: 'acrobacia', attr: 'des' },
+                { id: 'furtividade', attr: 'des' },
+                { id: 'manuseio', attr: 'des' },
+                { id: 'arcana', attr: 'int' },
+                { id: 'investigacao', attr: 'int' },
+                { id: 'medicina', attr: 'int' },
+                { id: 'tecnologia', attr: 'int' },
+                { id: 'ocultismo', attr: 'von' },
+                { id: 'sanidade-skill', attr: 'von' },
+                { id: 'persuasao', attr: 'car' },
+                { id: 'enganacao', attr: 'car' }
+            ];
+
+            pericias.forEach(p => {
+                const skillValue = parseInt(document.getElementById(p.id).value) || 0;
+                const attrValue = atributos[p.attr];
+                const total = skillValue + attrValue;
+                document.getElementById(`${p.id}-total`).textContent = formatarModificador(total);
+            });
+
+            // Sanidade máxima
+            const vonValue = atributos.von;
+            const sanidadeMax = 20 + (vonValue * 2);
+            document.getElementById('sanidade-max').textContent = sanidadeMax;
+
+            atualizarSanidade();
+            atualizarPVAtual();
+            salvarDados();
+        }
+
+        function formatarModificador(valor) {
+            return valor >= 0 ? `+${valor}` : `${valor}`;
+        }
+
+        // DADOS
+        function rolarDado(min = 1, max = 20) {
+            const resultado = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById('dice-number').textContent = resultado;
+            
+            let detalhes = `d${max}`;
+            if (resultado === 20 && max === 20) detalhes += ' ✨ CRÍTICO!';
+            if (resultado === 1 && max === 20) detalhes += ' 💀 FALHA CRÍTICA!';
+            
+            document.getElementById('dice-details').textContent = detalhes;
+            document.getElementById('dice-result').style.display = 'block';
+        }
+
+        function atualizarModificadorPericias() {
+            const skillSelect = document.getElementById('skill-select').value;
+            if (!skillSelect) {
+                document.getElementById('skill-mod-display').textContent = '+0';
+                return;
+            }
+
+            const skillValue = parseInt(document.getElementById(skillSelect).value) || 0;
+            const skillMap = {
+                'atletismo': 'for', 'luta': 'for',
+                'acrobacia': 'des', 'furtividade': 'des', 'manuseio': 'des',
+                'arcana': 'int', 'investigacao': 'int', 'medicina': 'int', 'tecnologia': 'int',
+                'ocultismo': 'von', 'sanidade-skill': 'von',
+                'persuasao': 'car', 'enganacao': 'car'
+            };
+
+            const attrName = skillMap[skillSelect];
+            const attrValue = parseInt(document.getElementById(attrName).value) || 0;
+            const total = skillValue + attrValue;
+
+            document.getElementById('skill-mod-display').textContent = formatarModificador(total);
+        }
+
+        function fazerTeste() {
+            const skillSelect = document.getElementById('skill-select').value;
+            if (!skillSelect) {
+                alert('Escolha uma perícia!');
+                return;
+            }
+
+            const cd = parseInt(document.getElementById('cd-input').value);
+            rolarDado();
+
+            const skillValue = parseInt(document.getElementById(skillSelect).value) || 0;
+            const skillMap = {
+                'atletismo': 'for', 'luta': 'for',
+                'acrobacia': 'des', 'furtividade': 'des', 'manuseio': 'des',
+                'arcana': 'int', 'investigacao': 'int', 'medicina': 'int', 'tecnologia': 'int',
+                'ocultismo': 'von', 'sanidade-skill': 'von',
+                'persuasao': 'car', 'enganacao': 'car'
+            };
+
+            const attrName = skillMap[skillSelect];
+            const attrValue = parseInt(document.getElementById(attrName).value) || 0;
+            const modificador = skillValue + attrValue;
+
+            setTimeout(() => {
+                const diceValue = parseInt(document.getElementById('dice-number').textContent);
+                const total = diceValue + modificador;
+
+                let status = 'FALHA';
+                let statusClass = 'failure';
+
+                if (diceValue === 20) {
+                    status = '✨ SUCESSO CRÍTICO!';
+                    statusClass = 'critical';
+                } else if (diceValue === 1) {
+                    status = '💀 FALHA CRÍTICA!';
+                    statusClass = 'critical';
+                } else if (total >= cd) {
+                    status = '✅ SUCESSO!';
+                    statusClass = 'success';
+                }
+
+                const resultElement = document.getElementById('test-result');
+                resultElement.className = `test-result ${statusClass}`;
+                document.getElementById('test-status').textContent = status;
+                document.getElementById('test-details').innerHTML = `
+                    <div style="font-size: 14px;">
+                        Dado: ${diceValue} + Modificador: ${formatarModificador(modificador)} = <strong>${total}</strong><br>
+                        CD: ${cd}
+                    </div>
+                `;
+                resultElement.style.display = 'block';
+
+                // Adicionar ao histórico
+                adicionarAoHistorico(`${skillSelect.toUpperCase()} | d20: ${diceValue} | ${status} | ${total}/${cd}`);
+            }, 500);
+        }
+
+        function adicionarAoHistorico(texto) {
+            const historyList = document.getElementById('history-list');
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            item.textContent = `${new Date().toLocaleTimeString()} - ${texto}`;
+            historyList.insertBefore(item, historyList.firstChild);
+
+            if (historyList.children.length > 10) {
+                historyList.removeChild(historyList.lastChild);
+            }
+        }
+
+        // SAÚDE
+        function atualizarPVMaximo() {
+            const pvType = document.getElementById('pv-type').value;
+            let max = 30;
+            if (pvType === 'paranormal') max = 25;
+            if (pvType === 'atleta') max = 35;
+
+            document.getElementById('pv-display').textContent = max;
+            document.getElementById('pv-atual').max = max;
+            document.getElementById('pv-atual').value = max;
+            atualizarPVAtual();
+            salvarDados();
+        }
+
+        function curarPV(amount) {
+            const pvType = document.getElementById('pv-type').value;
+            let max = 30;
+            if (pvType === 'paranormal') max = 25;
+            if (pvType === 'atleta') max = 35;
+
+            let atual = parseInt(document.getElementById('pv-atual').value);
+            atual = Math.min(atual + amount, max);
+            document.getElementById('pv-atual').value = atual;
+            atualizarPVAtual();
+        }
+
+        function sofrerDano(amount) {
+            let atual = parseInt(document.getElementById('pv-atual').value);
+            atual = Math.max(atual - amount, 0);
+            document.getElementById('pv-atual').value = atual;
+            atualizarPVAtual();
+        }
+
+        function atualizarPVAtual() {
+            const atual = parseInt(document.getElementById('pv-atual').value);
+            const pvType = document.getElementById('pv-type').value;
+            let max = 30;
+            if (pvType === 'paranormal') max = 25;
+            if (pvType === 'atleta') max = 35;
+
+            document.getElementById('pv-display').textContent = `${atual}/${max}`;
+            salvarDados();
+        }
+
+        function atualizarSanidade() {
+            const sanidadeMax = parseInt(document.getElementById('sanidade-max').textContent);
+            const sanidadeAtual = Math.min(parseInt(document.getElementById('sanidade-atual').value), sanidadeMax);
+            document.getElementById('sanidade-atual').value = sanidadeAtual;
+
+            const percentage = (sanidadeAtual / sanidadeMax) * 100;
+            document.getElementById('sanity-fill').style.width = percentage + '%';
+            document.getElementById('sanity-percentage').textContent = Math.round(percentage) + '%';
+
+            let estado = 'Estável';
+            if (percentage < 50) estado = 'Abalado';
+            if (percentage < 25) estado = 'Traumatizado';
+            if (percentage <= 0) estado = 'Colapso Mental';
+
+            document.getElementById('mental-state').textContent = estado;
+            salvarDados();
+        }
+
+        function sofrerDanoSanidade(max) {
+            const dano = Math.floor(Math.random() * max) + 1;
+            const atual = parseInt(document.getElementById('sanidade-atual').value);
+            const nova = Math.max(atual - dano, 0);
+            document.getElementById('sanidade-atual').value = nova;
+            atualizarSanidade();
+            adicionarAoHistorico(`Dano de Sanidade: -${dano}`);
+        }
+
+        function recuperarSanidade(max) {
+            const ganho = Math.floor(Math.random() * max) + 1;
+            const sanidadeMax = parseInt(document.getElementById('sanidade-max').textContent);
+            const atual = parseInt(document.getElementById('sanidade-atual').value);
+            const nova = Math.min(atual + ganho, sanidadeMax);
+            document.getElementById('sanidade-atual').value = nova;
+            atualizarSanidade();
+            adicionarAoHistorico(`Recuperação de Sanidade: +${ganho}`);
+        }
+
+        function ganharPX(amount) {
+            const atual = parseInt(document.getElementById('px-total').value);
+            const novo = atual + amount;
+            document.getElementById('px-total').value = novo;
+            atualizarNivel();
+            adicionarAoHistorico(`Ganhou ${amount} PX (Total: ${novo})`);
+        }
+
+        // SISTEMA DE NÍVEIS INSPIRADO EM CRIS
+        const nivelTable = [
+            { nivel: 1, pxMin: 0, pxMax: 249, atributos: 0, pericias: 0, pv: 0, sanidade: 0 },
+            { nivel: 2, pxMin: 250, pxMax: 499, atributos: 1, pericias: 1, pv: 5, sanidade: 2 },
+            { nivel: 3, pxMin: 500, pxMax: 749, atributos: 1, pericias: 2, pv: 10, sanidade: 4 },
+            { nivel: 4, pxMin: 750, pxMax: 999, atributos: 2, pericias: 2, pv: 15, sanidade: 6 },
+            { nivel: 5, pxMin: 1000, pxMax: 1249, atributos: 2, pericias: 3, pv: 20, sanidade: 8 },
+            { nivel: 6, pxMin: 1250, pxMax: 1499, atributos: 3, pericias: 3, pv: 25, sanidade: 10 },
+        ];
+
+        function atualizarNivel() {
+            const px = parseInt(document.getElementById('px-total').value) || 0;
+            let nivelAtual = 1;
+            let pxMin = 0;
+            let pxMax = 249;
+
+            for (let i = nivelTable.length - 1; i >= 0; i--) {
+                if (px >= nivelTable[i].pxMin) {
+                    nivelAtual = nivelTable[i].nivel;
+                    pxMin = nivelTable[i].pxMin;
+                    pxMax = nivelTable[i].pxMax;
+                    break;
+                }
+            }
+
+            document.getElementById('nivel-display').textContent = nivelAtual;
+
+            // Progressão para próximo nível
+            let proxPxMax = nivelTable[Math.min(nivelAtual, nivelTable.length - 1)].pxMax;
+            let proxPxMin = nivelTable[Math.min(nivelAtual, nivelTable.length - 1)].pxMin;
+            let pxProgresso = px - proxPxMin;
+            let pxTotal = proxPxMax - proxPxMin + 1;
+            let percentual = Math.max(0, Math.min(100, (pxProgresso / pxTotal) * 100));
+
+            document.getElementById('px-progresso').textContent = `${px}/${proxPxMax}`;
+            document.getElementById('nivel-bar').style.width = percentual + '%';
+            document.getElementById('nivel-bar').textContent = Math.round(percentual) + '%';
+
+            // Bônus de nível
+            const bonus = nivelTable[Math.min(nivelAtual - 1, nivelTable.length - 1)];
+            document.getElementById('bonus-atributos').textContent = `+${bonus.atributos}`;
+            document.getElementById('bonus-pericias').textContent = `+${bonus.pericias}`;
+            document.getElementById('bonus-pv').textContent = `+${bonus.pv}`;
+            document.getElementById('bonus-sanidade').textContent = `+${bonus.sanidade}`;
+
+            salvarDados();
+        }
+
+        // MODALSS
+        function abrirModalNovaCampanha() {
+            document.getElementById('modal-overlay').style.display = 'block';
+            document.getElementById('modal-nova-campanha').style.display = 'block';
+        }
+
+        function fecharModalNovaCampanha() {
+            document.getElementById('modal-overlay').style.display = 'none';
+            document.getElementById('modal-nova-campanha').style.display = 'none';
+        }
+
+        function abrirModalEntrarCampanha() {
+            document.getElementById('modal-overlay').style.display = 'block';
+            document.getElementById('modal-entrar-campanha').style.display = 'block';
+        }
+
+        function fecharModalEntrarCampanha() {
+            document.getElementById('modal-overlay').style.display = 'none';
+            document.getElementById('modal-entrar-campanha').style.display = 'none';
+        }
+
+        function abrirMestre() {
+            document.getElementById('modal-overlay').style.display = 'block';
+            document.getElementById('modal-mestre').style.display = 'block';
+            gerarNovoCodigoMestre();
+            atualizarListaJogadores();
+        }
+
+        function fecharModalMestre() {
+            document.getElementById('modal-overlay').style.display = 'none';
+            document.getElementById('modal-mestre').style.display = 'none';
+        }
+
+        function fecharTodosModais() {
+            document.getElementById('modal-overlay').style.display = 'none';
+            document.getElementById('modal-nova-campanha').style.display = 'none';
+            document.getElementById('modal-entrar-campanha').style.display = 'none';
+            document.getElementById('modal-mestre').style.display = 'none';
+        }
+
+        // CAMPANHAS
+        function gerarNovoCodigoMestre() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let codigo = '';
+            for (let i = 0; i < 6; i++) {
+                codigo += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('mestre-codigo').value = codigo;
+            localStorage.setItem('mestre-codigo-campanha', codigo);
+        }
+
+        function copiarCodigoMestre() {
+            const codigo = document.getElementById('mestre-codigo').value;
+            navigator.clipboard.writeText(codigo);
+            alert('✅ Código copiado: ' + codigo);
+        }
+
+        function criarCampanha() {
+            const nome = document.getElementById('nova-campanha-nome').value;
+            const mestre = document.getElementById('nova-campanha-mestre').value;
+            const desc = document.getElementById('nova-campanha-desc').value;
+
+            if (!nome || !mestre) {
+                alert('⚠️ Preencha nome e mestre!');
+                return;
+            }
+
+            const codigo = Math.random().toString(36).substr(2, 6).toUpperCase();
+            const campanha = {
+                nome: nome,
+                mestre: mestre,
+                descricao: desc,
+                codigo: codigo,
+                criada: new Date().toLocaleString(),
+                jogadores: {},
+                sessaoAtiva: false,
+                isMestre: true
+            };
+
+            localStorage.setItem('campanha-atual', JSON.stringify(campanha));
+            localStorage.setItem('mestre-codigo-campanha', codigo);
+            localStorage.setItem('é-mestre', 'true');
+            
+            document.getElementById('campanha-atual').innerHTML = `
+                <strong>${campanha.nome}</strong><br>
+                Mestre: ${campanha.mestre}<br>
+                Código: ${campanha.codigo}<br>
+                <small>${campanha.descricao}</small>
+            `;
+
+            fecharModalNovaCampanha();
+            alert('✅ Campanha criada! Código: ' + campanha.codigo);
+            abrirMestre();
+        }
+
+        function entrarCampanha() {
+            const codigo = document.getElementById('entrada-codigo').value.toUpperCase();
+            const nomePJ = document.getElementById('nome').value || 'Jogador';
+
+            if (!codigo) {
+                alert('⚠️ Digite o código!');
+                return;
+            }
+
+            const campanha = JSON.parse(localStorage.getItem('campanha-atual') || '{}');
+            
+            if (campanha.codigo === codigo) {
+                const personagemData = JSON.parse(localStorage.getItem('personagem') || '{}');
+                campanha.jogadores[nomePJ] = personagemData;
+                campanha.isMestre = false;
+                
+                localStorage.setItem('campanha-atual', JSON.stringify(campanha));
+                localStorage.setItem('mestre-codigo-campanha', codigo);
+                localStorage.setItem('é-mestre', 'false');
+                
+                document.getElementById('campanha-atual').innerHTML = `
+                    <strong>${campanha.nome}</strong><br>
+                    Mestre: ${campanha.mestre}<br>
+                    Seu personagem: ${nomePJ}<br>
+                    <small>${campanha.descricao}</small>
+                `;
+
+                fecharModalEntrarCampanha();
+                alert('✅ Você entrou na campanha!');
+            } else {
+                alert('❌ Código inválido!');
+            }
+        }
+
+        function atualizarListaJogadores() {
+            const campanha = JSON.parse(localStorage.getItem('campanha-atual') || '{}');
+            const listDiv = document.getElementById('mestre-jogadores-list');
+            
+            if (!campanha.jogadores || Object.keys(campanha.jogadores).length === 0) {
+                listDiv.innerHTML = '<div style="color: var(--text-secondary); font-size: 12px; text-align: center; padding: 20px;">Aguardando jogadores...</div>';
+                return;
+            }
+
+            let html = '';
+            for (const [nomePJ, dados] of Object.entries(campanha.jogadores)) {
+                html += `
+                    <div style="background-color: rgba(124, 0, 255, 0.2); padding: 10px; margin-bottom: 8px; border-radius: 3px; border-left: 3px solid var(--color-secondary);">
+                        <div style="color: var(--color-secondary); font-weight: bold; margin-bottom: 5px;">👤 ${nomePJ}</div>
+                        <div style="color: var(--text-secondary); font-size: 11px;">
+                            Conceito: ${dados.conceito || 'N/A'}<br>
+                            PV: ${dados['pv-atual'] || 0}/${dados['pv-type'] === 'paranormal' ? 25 : dados['pv-type'] === 'atleta' ? 35 : 30}
+                        </div>
+                        <button onclick="editarFichaJogador('${nomePJ}')" style="margin-top: 8px; padding: 5px 10px; font-size: 11px; width: 100%;">✏️ EDITAR FICHA</button>
+                    </div>
+                `;
+            }
+            listDiv.innerHTML = html;
+        }
+
+        function editarFichaJogador(nomePJ) {
+            const campanha = JSON.parse(localStorage.getItem('campanha-atual') || '{}');
+            const fichaJogador = campanha.jogadores[nomePJ];
+            
+            if (!fichaJogador) return;
+
+            // Carrega ficha do jogador
+            document.getElementById('nome').value = fichaJogador.nome || '';
+            document.getElementById('idade').value = fichaJogador.idade || '';
+            document.getElementById('conceito').value = fichaJogador.conceito || '';
+            document.getElementById('origem').value = fichaJogador.origem || '';
+            document.getElementById('for').value = fichaJogador.for || 0;
+            document.getElementById('des').value = fichaJogador.des || 0;
+            document.getElementById('int').value = fichaJogador.int || 0;
+            document.getElementById('von').value = fichaJogador.von || 0;
+            document.getElementById('car').value = fichaJogador.car || 0;
+            document.getElementById('atletismo').value = fichaJogador.atletismo || 0;
+            document.getElementById('luta').value = fichaJogador.luta || 0;
+            document.getElementById('acrobacia').value = fichaJogador.acrobacia || 0;
+            document.getElementById('furtividade').value = fichaJogador.furtividade || 0;
+            document.getElementById('manuseio').value = fichaJogador.manuseio || 0;
+            document.getElementById('arcana').value = fichaJogador.arcana || 0;
+            document.getElementById('investigacao').value = fichaJogador.investigacao || 0;
+            document.getElementById('medicina').value = fichaJogador.medicina || 0;
+            document.getElementById('tecnologia').value = fichaJogador.tecnologia || 0;
+            document.getElementById('ocultismo').value = fichaJogador.ocultismo || 0;
+            document.getElementById('sanidade-skill').value = fichaJogador['sanidade-skill'] || 0;
+            document.getElementById('persuasao').value = fichaJogador.persuasao || 0;
+            document.getElementById('enganacao').value = fichaJogador.enganacao || 0;
+            document.getElementById('pv-type').value = fichaJogador['pv-type'] || 'normal';
+            document.getElementById('pv-atual').value = fichaJogador['pv-atual'] || 30;
+            document.getElementById('sanidade-atual').value = fichaJogador['sanidade-atual'] || 20;
+            document.getElementById('px-total').value = fichaJogador['px-total'] || 0;
+
+            atualizarCalculos();
+            fecharTodosModais();
+            
+            // Armazena que está editando ficha de jogador
+            localStorage.setItem('editando-jogador', nomePJ);
+            alert(`✅ Editando ficha de ${nomePJ}. Salve as alterações normalmente.`);
+        }
+
+        function salvarDados() {
+            const dados = {
+                nome: document.getElementById('nome').value,
+                idade: document.getElementById('idade').value,
+                conceito: document.getElementById('conceito').value,
+                origem: document.getElementById('origem').value,
+                for: document.getElementById('for').value,
+                des: document.getElementById('des').value,
+                int: document.getElementById('int').value,
+                von: document.getElementById('von').value,
+                car: document.getElementById('car').value,
+                atletismo: document.getElementById('atletismo').value,
+                luta: document.getElementById('luta').value,
+                acrobacia: document.getElementById('acrobacia').value,
+                furtividade: document.getElementById('furtividade').value,
+                manuseio: document.getElementById('manuseio').value,
+                arcana: document.getElementById('arcana').value,
+                investigacao: document.getElementById('investigacao').value,
+                medicina: document.getElementById('medicina').value,
+                tecnologia: document.getElementById('tecnologia').value,
+                ocultismo: document.getElementById('ocultismo').value,
+                "sanidade-skill": document.getElementById('sanidade-skill').value,
+                persuasao: document.getElementById('persuasao').value,
+                enganacao: document.getElementById('enganacao').value,
+                "pv-atual": document.getElementById('pv-atual').value,
+                "pv-type": document.getElementById('pv-type').value,
+                "sanidade-atual": document.getElementById('sanidade-atual').value,
+                "px-total": document.getElementById('px-total').value
+            };
+
+            // Se está editando ficha de jogador, atualiza na campanha
+            const editandoJogador = localStorage.getItem('editando-jogador');
+            if (editandoJogador) {
+                const campanha = JSON.parse(localStorage.getItem('campanha-atual') || '{}');
+                campanha.jogadores[editandoJogador] = dados;
+                localStorage.setItem('campanha-atual', JSON.stringify(campanha));
+            } else {
+                localStorage.setItem('personagem', JSON.stringify(dados));
+            }
+        }
+
+        function anunciarMestre(msg) {
+            adicionarAoHistorico(`🔔 MESTRE: ${msg}`);
+            alert(msg);
+        }
+
+        function rolarDadoMestre(max) {
+            const resultado = Math.floor(Math.random() * max) + 1;
+            document.getElementById('mestre-dice-valor').textContent = resultado;
+            
+            let detalhes = `d${max}`;
+            if (resultado === max) detalhes += ' ✨ MÁXIMO!';
+            if (resultado === 1) detalhes += ' 💀 MÍNIMO!';
+            
+            document.getElementById('mestre-dice-detalhes').textContent = detalhes;
+            document.getElementById('mestre-dice-result').style.display = 'block';
+            
+            adicionarAoHistorico(`🎲 Mestre rolou d${max}: ${resultado}`);
+        }
+
+        // INICIAR
+        window.onload = inicializar;
+    </script>
+</body>
+</html>
